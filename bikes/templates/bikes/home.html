@@ -1,0 +1,14 @@
+{% extends 'bikes/base.html' %}
+
+{% block content %}
+    <section class="hero" aria-labelledby="home-title">
+        <div class="hero-content">
+            <h1 id="home-title">Bike Showroom Inventory System</h1>
+            <p>Welcome to the showroom inventory. Add new bikes or view and manage the bikes already in stock.</p>
+            <div class="actions">
+                <a class="button primary" href="{% url 'bikes:add' %}">Add Bike</a>
+                <a class="button secondary" href="{% url 'bikes:list' %}">View Bikes</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

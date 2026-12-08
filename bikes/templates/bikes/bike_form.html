@@ -1,0 +1,30 @@
+{% extends 'bikes/base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} | Bike Showroom{% endblock %}
+
+{% block content %}
+    <section class="form-panel" aria-labelledby="form-title">
+        <h1 id="form-title">{{ page_title }}</h1>
+        <p class="form-note">All fields are required.</p>
+        <form method="post" id="bike-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <div class="actions">
+                <button class="button primary" type="submit">{{ submit_label }}</button>
+                <a class="button secondary" href="{% url 'bikes:list' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'bikes/validation.js' %}" defer></script>
+{% endblock %}

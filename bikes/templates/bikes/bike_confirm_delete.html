@@ -1,0 +1,18 @@
+{% extends 'bikes/base.html' %}
+
+{% block title %}Delete Bike | Bike Showroom{% endblock %}
+
+{% block content %}
+    <section class="form-panel" aria-labelledby="delete-title">
+        <h1 id="delete-title">Delete Bike</h1>
+        <p>Remove <strong>{{ object.model_name }}</strong> ({{ object.brand }}) from the inventory?</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="actions">
+                <button class="button danger" type="submit">Delete Bike</button>
+                <a class="button secondary" href="{% url 'bikes:list' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

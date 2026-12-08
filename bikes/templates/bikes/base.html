@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Bike Showroom Inventory System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'bikes/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container navigation" aria-label="Main navigation">
+            <a class="wordmark" href="{% url 'bikes:home' %}">Bike Showroom</a>
+            <a class="nav-link" href="{% url 'bikes:list' %}">Inventory</a>
+        </nav>
+    </header>
+
+    <main class="container main-content">
+        {% for message in messages %}
+            <p class="notice" role="status">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Ziuke Infotech (OPC) Private Limited</p>
+            <p>NEBIN A R <span aria-hidden="true">·</span> CCE25CSBS047</p>
+        </div>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

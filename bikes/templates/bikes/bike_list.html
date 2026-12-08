@@ -1,0 +1,46 @@
+{% extends 'bikes/base.html' %}
+
+{% block title %}View Bikes | Bike Showroom{% endblock %}
+
+{% block content %}
+    <header class="page-heading">
+        <h1>View Bikes</h1>
+        <a class="button primary" href="{% url 'bikes:add' %}">Add Bike</a>
+    </header>
+
+    <div class="table-panel" role="region" aria-label="Bike inventory table" tabindex="0">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Sl. No.</th>
+                    <th scope="col">Model Name</th>
+                    <th scope="col">Brand</th>
+                    <th scope="col">Colour</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bike in bikes %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <th scope="row">{{ bike.model_name }}</th>
+                        <td>{{ bike.brand }}</td>
+                        <td>{{ bike.colour }}</td>
+                        <td>{{ bike.price }}</td>
+                        <td>
+                            <div class="row-actions">
+                                <a href="{% url 'bikes:edit' bike.pk %}" aria-label="Edit {{ bike.model_name }}">Edit</a>
+                                <a href="{% url 'bikes:delete' bike.pk %}" aria-label="Delete {{ bike.model_name }}" class="delete-link">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-state">The inventory is empty. Add a bike to get started.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
